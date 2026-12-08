@@ -1,0 +1,234 @@
+{
+  "projects": [
+    {
+      "name": "民雄屋頂停車場",
+      "category": "公共工程",
+      "method": "防水聚脲",
+      "location": "嘉義",
+      "area": "3,000 m²",
+      "year": "2026",
+      "homepage": true,
+      "photos": [
+        "assets/projects/minxiong-parking.jpg"
+      ],
+      "credit": "圖片來源：scooptw.com",
+      "creditUrl": "https://www.scooptw.com/local_news/549037/%E6%89%93%E8%B2%93%E6%96%B0%E5%9C%B0%E6%A8%99%E3%80%80%E6%B0%91%E9%9B%84%E9%84%89%E5%B8%82%E5%A0%B4%E6%9A%A8%E5%81%9C%E8%BB%8A%E5%A0%B4%E6%AD%A3%E5%BC%8F%E5%95%9F%E7%94%A8-2/"
+    },
+    {
+      "name": "翔越股份有限公司廠房",
+      "category": "科技廠辦",
+      "method": "清水模",
+      "location": "高雄",
+      "area": "200 m²",
+      "year": "2024",
+      "homepage": true,
+      "photos": [
+        "assets/projects/xiangyue.jpg",
+        "assets/projects/xiangyue-2.jpg",
+        "assets/projects/xiangyue-3.jpg",
+        "assets/projects/xiangyue-4.jpg",
+        "assets/projects/xiangyue-5.jpg",
+        "assets/projects/xiangyue-6.jpg",
+        "assets/projects/xiangyue-7.jpg",
+        "assets/projects/xiangyue-8.jpg",
+        "assets/projects/xiangyue-9.jpg"
+      ]
+    },
+    {
+      "name": "集合住宅屋頂防水",
+      "category": "住宅",
+      "method": "XYPEX 滲透結晶",
+      "location": "高雄",
+      "area": "1,800 m²",
+      "year": "2025",
+      "homepage": true,
+      "photos": [
+        "assets/projects/residential.jpg"
+      ]
+    },
+    {
+      "name": "高雄市立福山國民小學",
+      "category": "文教",
+      "method": "外牆拉皮",
+      "location": "高雄",
+      "area": "9,200 m²",
+      "year": "2021",
+      "homepage": true,
+      "photos": [
+        "assets/projects/fushan-es.jpg",
+        "assets/projects/fushan-2.jpg",
+        "assets/projects/fushan-3.jpg"
+      ]
+    },
+    {
+      "name": "高雄市環保局 北鳳山區清潔中隊",
+      "category": "公共工程",
+      "method": "清水模",
+      "location": "高雄",
+      "area": "300 m²",
+      "year": "2026",
+      "homepage": false,
+      "photos": [
+        "assets/projects/zhengsan-beifeng.jpg",
+        "assets/projects/beifeng-2.jpg",
+        "assets/projects/beifeng-3.jpg",
+        "assets/projects/beifeng-4.jpg",
+        "assets/projects/beifeng-5.jpg",
+        "assets/projects/beifeng-6.jpg",
+        "assets/projects/beifeng-7.jpg",
+        "assets/projects/beifeng-8.jpg",
+        "assets/projects/beifeng-9.jpg",
+        "assets/projects/beifeng-10.jpg",
+        "assets/projects/beifeng-11.jpg"
+      ]
+    },
+    {
+      "name": "貿聯國際 台南廠",
+      "category": "科技廠辦",
+      "method": "晶化拋光地坪",
+      "location": "台南",
+      "area": "30,000 m²",
+      "year": "2025",
+      "homepage": false,
+      "photos": [
+        "assets/projects/bizlink-exterior.jpg",
+        "assets/projects/bizlink-polished-2.jpg",
+        "assets/projects/bizlink-polished-3.jpg",
+        "assets/projects/bizlink-polished-4.jpg",
+        "assets/projects/bizlink-polished-5.jpg",
+        "assets/projects/bizlink-polished-6.jpg",
+        "assets/projects/bizlink-polished-7.jpg",
+        "assets/projects/bizlink-polished-8.jpg"
+      ]
+    },
+    {
+      "name": "貿聯國際 台南廠",
+      "category": "科技廠辦",
+      "method": "工業導電地坪",
+      "location": "台南",
+      "area": "5,500 m²",
+      "year": "2025",
+      "homepage": false,
+      "photos": [
+        "assets/projects/bizlink-conductive-cover.jpg",
+        "assets/projects/bizlink-conductive.jpg",
+        "assets/projects/bizlink-conductive-2.jpg",
+        "assets/projects/bizlink-conductive-3.jpg",
+        "assets/projects/bizlink-conductive-4.jpg"
+      ]
+    },
+    {
+      "name": "高雄楠梓 楠陽國小",
+      "category": "文教",
+      "method": "外牆仿石漆",
+      "location": "高雄",
+      "area": "2,700 m²",
+      "year": "2025",
+      "homepage": false,
+      "photos": [
+        "assets/projects/nanyang-es.jpg",
+        "assets/projects/nanyang-2.jpg",
+        "assets/projects/nanyang-3.jpg",
+        "assets/projects/nanyang-4.jpg",
+        "assets/projects/nanyang-5.jpg",
+        "assets/projects/nanyang-6.jpg",
+        "assets/projects/nanyang-7.jpg",
+        "assets/projects/nanyang-8.jpg"
+      ],
+      "credit": "圖片來源：ncd.kcg.gov.tw",
+      "creditUrl": "https://ncd.kcg.gov.tw/News_Content.aspx?n=48125E3D0651CC03&sms=D44EED26810F2D99&s=92610606F5D36059"
+    },
+    {
+      "name": "青砂段住宅",
+      "category": "住宅",
+      "method": "外牆塗料及全面批土",
+      "location": "台南",
+      "area": "3,000 m²",
+      "year": "2025",
+      "homepage": false,
+      "photos": [
+        "assets/projects/qingsha-residence.jpg",
+        "assets/projects/qingsha-2.jpg",
+        "assets/projects/qingsha-3.jpg",
+        "assets/projects/qingsha-4.jpg"
+      ]
+    },
+    {
+      "name": "天正國際精密機械",
+      "category": "科技廠辦",
+      "method": "廠房工程",
+      "location": "高雄",
+      "area": "10,000 m²",
+      "year": "2024",
+      "homepage": false,
+      "photos": [
+        "assets/projects/tianzheng.jpg",
+        "assets/projects/tianzheng-2.jpg",
+        "assets/projects/tianzheng-3.jpg",
+        "assets/projects/tianzheng-4.jpg",
+        "assets/projects/tianzheng-5.jpg",
+        "assets/projects/tianzheng-6.jpg",
+        "assets/projects/tianzheng-7.jpg",
+        "assets/projects/tianzheng-8.jpg",
+        "assets/projects/tianzheng-9.jpg",
+        "assets/projects/tianzheng-10.jpg",
+        "assets/projects/tianzheng-11.jpg",
+        "assets/projects/tianzheng-12.jpg",
+        "assets/projects/tianzheng-13.jpg",
+        "assets/projects/tianzheng-14.jpg",
+        "assets/projects/tianzheng-video.mp4"
+      ]
+    },
+    {
+      "name": "高雄市立旗津國民小學",
+      "category": "文教",
+      "method": "外牆仿石漆",
+      "location": "高雄",
+      "area": "1,400 m²",
+      "year": "2023",
+      "homepage": false,
+      "photos": [
+        "assets/projects/cijin-es.jpg",
+        "assets/projects/cijin-2.jpg",
+        "assets/projects/cijin-3.jpg",
+        "assets/projects/cijin-4.jpg",
+        "assets/projects/cijin-5.jpg",
+        "assets/projects/cijin-6.jpg",
+        "assets/projects/cijin-7.jpg"
+      ]
+    },
+    {
+      "name": "駁二 第一銀行",
+      "category": "公共工程",
+      "method": "外牆仿石塗料",
+      "location": "高雄",
+      "area": "1,900 m²",
+      "year": "2023",
+      "homepage": false,
+      "photos": [
+        "assets/projects/pier2-firstbank.jpg",
+        "assets/projects/pier2-2.jpg",
+        "assets/projects/pier2-3.jpg"
+      ]
+    },
+    {
+      "name": "屏東長治鄉建築師自宅",
+      "category": "住宅",
+      "method": "外牆塗裝及打孔",
+      "location": "屏東",
+      "area": "300 m²",
+      "year": "2021",
+      "homepage": false,
+      "photos": [
+        "assets/projects/changzhi-house.jpg",
+        "assets/projects/changzhi-1b.jpg",
+        "assets/projects/changzhi-2.jpg",
+        "assets/projects/changzhi-3.jpg",
+        "assets/projects/changzhi-4.jpg",
+        "assets/projects/changzhi-5.jpg",
+        "assets/projects/changzhi-6.jpg",
+        "assets/projects/changzhi-7.jpg"
+      ]
+    }
+  ]
+}

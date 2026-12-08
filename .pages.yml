@@ -1,0 +1,116 @@
+media:
+  input: assets/projects
+  output: assets/projects
+  extensions: [jpg, jpeg, png, webp, mp4]
+
+content:
+  - name: projects
+    label: 工程實績
+    type: file
+    path: content/projects.json
+    fields:
+      - name: projects
+        label: 工程實績列表
+        description: 列表順序就是網站上的顯示順序，可拖曳排序。每個分類中第一個勾選「顯示於首頁」的案場，會出現在首頁的實績案例。
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: 案場名稱
+            type: string
+            required: true
+          - name: category
+            label: 分類
+            type: select
+            required: true
+            options:
+              values: [公共工程, 科技廠辦, 住宅, 文教]
+          - name: method
+            label: 施工項目
+            type: string
+          - name: location
+            label: 地點
+            type: string
+          - name: area
+            label: 面積
+            description: 例如 1,400 m²
+            type: string
+          - name: year
+            label: 年份
+            type: string
+          - name: homepage
+            label: 顯示於首頁
+            type: boolean
+          - name: photos
+            label: 照片／影片
+            description: 第一張是封面，其餘依序成為左右切換的照片。影片（.mp4）請放在最後。
+            type: image
+            required: true
+            options:
+              multiple: true
+              extensions: [jpg, jpeg, png, webp, mp4]
+          - name: credit
+            label: 圖片來源文字（選填）
+            description: 只顯示在封面照片上，例如「圖片來源：scooptw.com」
+            type: string
+          - name: creditUrl
+            label: 圖片來源網址（選填）
+            type: string
+
+  - name: news
+    label: 最新消息
+    type: file
+    path: content/news.json
+    fields:
+      - name: news
+        label: 首頁最新消息
+        description: 顯示在首頁的「最新消息與防汛通報」，建議保持 3 則。
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: 類型
+            type: select
+            required: true
+            options:
+              values: [颱風警報, 服務公告, 產品新訊]
+          - name: text
+            label: 內容
+            type: text
+            required: true
+          - name: date
+            label: 日期
+            description: 例如 2026.12.08
+            type: string
+          - name: highlight
+            label: 閃爍提示燈
+            description: 勾選後標籤上的圓點會閃爍，適合緊急通報。
+            type: boolean
+
+  - name: articles
+    label: 知識專欄
+    type: file
+    path: content/articles.json
+    fields:
+      - name: articles
+        label: 文章列表
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: 分類
+            type: select
+            required: true
+            options:
+              values: [完工影片, 產品資訊, 公告訊息]
+          - name: title
+            label: 標題
+            type: string
+            required: true
+          - name: date
+            label: 日期
+            description: 例如 2026.12
+            type: string
+          - name: photo
+            label: 封面圖片（選填）
+            type: image

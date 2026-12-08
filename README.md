@@ -1,28 +1,19 @@
 # 寶鴻防水防熱材料 — Website
 
-Static site. Deploy on GitHub Pages.
+Static site, hosted on GitHub Pages at https://xypex-home.com.
 
-## Deploy
+## Editing content (staff)
 
-1. Create a new GitHub repo (e.g. `baohong-site`).
-2. Upload the contents of this folder to the repo root (index.html, support.js, assets/, .nojekyll).
-3. Repo → Settings → Pages → Source: "Deploy from a branch", Branch: `main`, Folder: `/ (root)` → Save.
-4. Site goes live at `https://<user>.github.io/<repo>/` in a minute or two.
+Content is edited in Pages CMS: https://app.pagescms.org
+- 工程實績 → content/projects.json
+- 最新消息 → content/news.json
+- 知識專欄 → content/articles.json
+- Uploaded photos go to assets/projects/
 
-Or via command line:
+Settings for the editor are in `.pages.yml`.
 
-```bash
-git init
-git add .
-git commit -m "site"
-git branch -M main
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
-```
+## Updating the design
 
-## Notes
-
-- `.nojekyll` must stay — it stops GitHub from filtering files.
-- React is loaded from unpkg at runtime, so the site needs an internet connection (normal for a public website).
-- Asset paths are relative, so the site works from a subdirectory URL.
-- Missing images (product-*.jpg, service-*.jpg, blog-*.jpg) still render as placeholders; drop real photos into `assets/` with those filenames to fill them.
+When replacing site files, do NOT overwrite the `content/` folder or
+`assets/projects/` — they hold the staff's edits. Keep `.nojekyll`,
+`.pages.yml` and `CNAME`.

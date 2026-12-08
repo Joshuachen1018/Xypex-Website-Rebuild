@@ -1118,7 +1118,21 @@ class Component extends DCLogic {
     if (this._io) { try { this._io.observe(el); } catch (e) {} }
   };
 
+  // ---- Editable content (managed in Pages CMS: content/*.json) ----
+  loadCms() {
+    const get = (f) => fetch('content/' + f + '.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    Promise.all([get('projects'), get('news'), get('articles')]).then(([p, n, a]) => {
+      const cms = {};
+      if (p && Array.isArray(p.projects) && p.projects.length) cms.projects = p.projects;
+      if (n && Array.isArray(n.news) && n.news.length) cms.news = n.news;
+      if (a && Array.isArray(a.articles) && a.articles.length) cms.articles = a.articles;
+      if (Object.keys(cms).length) this.setState({ cms });
+    });
+  }
+
   componentDidMount() {
+    this.loadCms();
     this.procRef = (el) => { this._proc = el; };
     this._tick = () => { this.updateProc(); this.revealTick(); this.statsTick(); this.tlTick(); if (this._onResize) this._onResize(); this._raf = requestAnimationFrame(this._tick); };
     this._raf = requestAnimationFrame(this._tick);
@@ -1396,7 +1410,32 @@ class Component extends DCLogic {
     ].map((f, i) => ({ ...f, delay: i * 120 }));
 
     // ---- PROJECTS DATA ----
-    const projData = [
+    const cms = this.state.cms || {};
+    const CATS = [['公共工程', '#3f86c4'], ['科技廠辦', '#8c867e'], ['住宅', '#db864d'], ['文教', '#408a4b']];
+    let cmsFeatured = null, cmsExtra = null;
+    if (cms.projects) {
+      const norm = cms.projects.map((q) => {
+        const cat = Math.max(0, CATS.findIndex((c) => c[0] === q.category));
+        const photos = (Array.isArray(q.photos) ? q.photos : [q.photos]).filter(Boolean).map((x) => String(x).replace(/^\//, ''));
+        return { q, cat, photos };
+      }).filter((x) => x.q && x.q.name && x.photos.length);
+      const used = new Set();
+      cmsFeatured = [];
+      CATS.forEach((c, ci) => {
+        const pick = norm.find((x) => x.cat === ci && x.q.homepage) || norm.find((x) => x.cat === ci);
+        if (!pick) return;
+        used.add(pick);
+        cmsFeatured.push({ cat: ci, catLabel: c[0], color: c[1], name: pick.q.name, method: pick.q.method || '',
+          photo: pick.photos[0], gallery: pick.photos.length > 1 ? pick.photos : undefined,
+          credit: pick.q.credit || '', creditUrl: pick.q.creditUrl || '',
+          meta: [{ k: '地點', v: pick.q.location || '—' }, { k: '面積', v: pick.q.area || '—' }, { k: '年份', v: pick.q.year || '—' }] });
+      });
+      cmsExtra = norm.filter((x) => !used.has(x)).map((x) => ({ cat: x.cat, name: x.q.name, method: x.q.method || '',
+        photo: x.photos[0], gallery: x.photos.length > 1 ? x.photos : undefined,
+        credit: x.q.credit || '', creditUrl: x.q.creditUrl || '',
+        loc: x.q.location || '—', area: x.q.area || '—', year: x.q.year || '—' }));
+    }
+    const projData = cmsFeatured || [
       { catLabel: '公共工程', color: '#3f86c4', name: '民雄屋頂停車場', method: '防水聚脲', photo: 'assets/projects/minxiong-parking.jpg', credit: '圖片來源：scooptw.com', creditUrl: 'https://www.scooptw.com/local_news/549037/%E6%89%93%E8%B2%93%E6%96%B0%E5%9C%B0%E6%A8%99%E3%80%80%E6%B0%91%E9%9B%84%E9%84%89%E5%B8%82%E5%A0%B4%E6%9A%A8%E5%81%9C%E8%BB%8A%E5%A0%B4%E6%AD%A3%E5%BC%8F%E5%95%9F%E7%94%A8-2/',
         meta: [{ k: '地點', v: '嘉義' }, { k: '面積', v: '3,000 m²' }, { k: '年份', v: '2026' }] },
       { catLabel: '科技廠辦', color: '#8c867e', name: '翔越股份有限公司廠房', method: '清水模', photo: 'assets/projects/xiangyue.jpg', gallery: ['assets/projects/xiangyue.jpg', 'assets/projects/xiangyue-2.jpg', 'assets/projects/xiangyue-3.jpg', 'assets/projects/xiangyue-4.jpg', 'assets/projects/xiangyue-5.jpg', 'assets/projects/xiangyue-6.jpg', 'assets/projects/xiangyue-7.jpg', 'assets/projects/xiangyue-8.jpg', 'assets/projects/xiangyue-9.jpg'],
@@ -1413,7 +1452,7 @@ class Component extends DCLogic {
       return { label: p.catLabel, style, onClick: () => { this.setState({ projectTab: i }); this.startProjTimer(); } };
     });
     const homeProjects = projData.map((p, i) => {
-      const card = { ...p, onClick: go('projects', i), openAria: '查看 ' + p.name };
+      const card = { ...p, onClick: go('projects', p.cat != null ? p.cat : i), openAria: '查看 ' + p.name };
       const g = p.gallery;
       if (!g || g.length < 2) return card;
       const n = g.length, key = 'home:' + g[0];
@@ -1425,7 +1464,7 @@ class Component extends DCLogic {
         galPrevAria: p.name + '：上一張照片', galNextAria: p.name + '：下一張照片' };
     });
     const proj = projData[this.state.projectTab] || projData[0];
-    proj.onClick = go('projects', this.state.projectTab);
+    proj.onClick = go('projects', proj.cat != null ? proj.cat : this.state.projectTab);
     const pf = this.state.projFilter;
     const projFilterDefs = [['全部', 'all'], ['公共工程', 0], ['科技廠辦', 1], ['住宅', 2], ['文教', 3]];
     const projFilterTabs = projFilterDefs.map(([label, val]) => {
@@ -1435,7 +1474,7 @@ class Component extends DCLogic {
     });
     // Projects-page-only cases (homepage still uses projData above). cat: 0 公共工程 · 1 科技廠辦 · 2 住宅 · 3 文教
     const catMeta = [['公共工程', '#3f86c4'], ['科技廠辦', '#8c867e'], ['住宅', '#db864d'], ['文教', '#408a4b']];
-    const extraProj = [
+    const extraProj = (cmsExtra || [
       { cat: 0, name: '高雄市環保局 北鳳山區清潔中隊', method: '清水模', photo: 'assets/projects/zhengsan-beifeng.jpg', gallery: ['assets/projects/zhengsan-beifeng.jpg', 'assets/projects/beifeng-2.jpg', 'assets/projects/beifeng-3.jpg', 'assets/projects/beifeng-4.jpg', 'assets/projects/beifeng-5.jpg', 'assets/projects/beifeng-6.jpg', 'assets/projects/beifeng-7.jpg', 'assets/projects/beifeng-8.jpg', 'assets/projects/beifeng-9.jpg', 'assets/projects/beifeng-10.jpg', 'assets/projects/beifeng-11.jpg'], loc: '高雄', area: '300 m²', year: '2026' },
       { cat: 1, name: '貿聯國際 台南廠', method: '晶化拋光地坪', photo: 'assets/projects/bizlink-exterior.jpg', gallery: ['assets/projects/bizlink-exterior.jpg', 'assets/projects/bizlink-polished-2.jpg', 'assets/projects/bizlink-polished-3.jpg', 'assets/projects/bizlink-polished-4.jpg', 'assets/projects/bizlink-polished-5.jpg', 'assets/projects/bizlink-polished-6.jpg', 'assets/projects/bizlink-polished-7.jpg', 'assets/projects/bizlink-polished-8.jpg'], loc: '台南', area: '30,000 m²', year: '2025' },
       { cat: 1, name: '貿聯國際 台南廠', method: '工業導電地坪', photo: 'assets/projects/bizlink-conductive-cover.jpg', gallery: ['assets/projects/bizlink-conductive-cover.jpg', 'assets/projects/bizlink-conductive.jpg', 'assets/projects/bizlink-conductive-2.jpg', 'assets/projects/bizlink-conductive-3.jpg', 'assets/projects/bizlink-conductive-4.jpg'], loc: '台南', area: '5,500 m²', year: '2025' },
@@ -1445,7 +1484,7 @@ class Component extends DCLogic {
       { cat: 3, name: '高雄市立旗津國民小學', method: '外牆仿石漆', photo: 'assets/projects/cijin-es.jpg', gallery: ['assets/projects/cijin-es.jpg', 'assets/projects/cijin-2.jpg', 'assets/projects/cijin-3.jpg', 'assets/projects/cijin-4.jpg', 'assets/projects/cijin-5.jpg', 'assets/projects/cijin-6.jpg', 'assets/projects/cijin-7.jpg'], loc: '高雄', area: '1,400 m²', year: '2023' },
       { cat: 0, name: '駁二 第一銀行', method: '外牆仿石塗料', photo: 'assets/projects/pier2-firstbank.jpg', gallery: ['assets/projects/pier2-firstbank.jpg', 'assets/projects/pier2-2.jpg', 'assets/projects/pier2-3.jpg'], loc: '高雄', area: '1,900 m²', year: '2023' },
       { cat: 2, name: '屏東長治鄉建築師自宅', method: '外牆塗裝及打孔', photo: 'assets/projects/changzhi-house.jpg', gallery: ['assets/projects/changzhi-house.jpg', 'assets/projects/changzhi-1b.jpg', 'assets/projects/changzhi-2.jpg', 'assets/projects/changzhi-3.jpg', 'assets/projects/changzhi-4.jpg', 'assets/projects/changzhi-5.jpg', 'assets/projects/changzhi-6.jpg', 'assets/projects/changzhi-7.jpg'], loc: '屏東', area: '300 m²', year: '2021' },
-    ].map((p) => {
+    ]).map((p) => {
       const g = p.gallery || null;
       const n = g ? g.length : 0;
       const gi = g ? (((this.state.gal || {})[p.photo] || 0) % n + n) % n : 0;
@@ -1466,7 +1505,7 @@ class Component extends DCLogic {
       };
     });
     const allProj = projData.map((p, i) => {
-      const card = { ...p, cat: i };
+      const card = { ...p, cat: p.cat != null ? p.cat : i };
       const g = p.gallery;
       if (!g || g.length < 2) return card;
       // Projects-page gallery for a homepage project (homepage keeps showing the cover).
@@ -1625,7 +1664,9 @@ class Component extends DCLogic {
       const style = 'white-space:nowrap; font-size:14px; font-weight:500; cursor:pointer; padding:9px 18px; border-radius:999px; transition:all .2s; background:' + (active ? accent : '#fff') + '; color:' + (active ? '#fff' : '#56656f') + '; border:1px solid ' + (active ? accent : '#e0e7ec') + ';';
       return { label: l, onClick: () => this.setState({ blogTab: t }), style };
     });
-    const blogData = [
+    const ARTCATS = ['完工影片', '產品資訊', '公告訊息'];
+    const blogData = cms.articles ? ARTCATS.map((c) => cms.articles.filter((a) => a && a.title && a.category === c)
+      .map((a) => ({ tag: c, date: a.date || '', title: a.title, img: a.photo ? String(a.photo).replace(/^\//, '') : '' }))) : [
       [
         { tag: '完工影片', date: '2026.01', title: '民雄屋頂停車場 — 防水聚脲施工實錄' },
         { tag: '完工影片', date: '2025.11', title: '科技廠房無塵室地坪完工紀錄' },
@@ -1643,7 +1684,7 @@ class Component extends DCLogic {
       ],
     ];
     const blogKeys = ['video', 'product', 'news'];
-    const blogPosts = (blogData[this.state.blogTab] || blogData[0]).map((b, i) => ({ ...b, photo: 'assets/blog-' + blogKeys[this.state.blogTab] + '-' + (i + 1) + '.jpg' }));
+    const blogPosts = (blogData[this.state.blogTab] || blogData[0]).map((b, i) => ({ ...b, photo: b.img ? this.resolveAsset(b.img) : 'assets/blog-' + blogKeys[this.state.blogTab] + '-' + (i + 1) + '.jpg' }));
 
     // ---- CAREER ----
     const benefits = ['完整教育訓練與技術養成', '穩定工作環境與團隊支援', '勞健保與年節獎金', '工程實務經驗累積'];
@@ -1685,11 +1726,14 @@ class Component extends DCLogic {
         const v = (this.state.statN && this.state.statN[i] != null) ? this.state.statN[i] : 0;
         return { num: v >= 1000 ? v.toLocaleString('en-US') : String(v), suffix: s.suffix, label: s.label };
       }),
-      updates: [
+      updates: (cms.news ? cms.news.filter((u) => u && u.text).map((u) => {
+        const t = { '颱風警報': ['#e8772e', '#b85a18', '#fbece0'], '服務公告': ['#3f86c4', '#2c6398', '#e8f1fa'], '產品新訊': ['#408a4b', '#2f6e39', '#e8f3ea'] }[u.type] || ['#3f86c4', '#2c6398', '#e8f1fa'];
+        return { tag: u.type || '公告', text: u.text, date: u.date || '', bar: t[0], tagColor: t[1], tagBg: t[2], dotAnim: u.highlight ? ' animation:bhPulse 1.4s ease-in-out infinite;' : '' };
+      }) : [
         { tag: '颱風警報', text: '丹娜絲颱風來襲，籲請客戶提前檢查屋頂排水與防水層，預防滲漏。', date: '2024.07.24', bar: '#e8772e', tagColor: '#b85a18', tagBg: '#fbece0', dotAnim: ' animation:bhPulse 1.4s ease-in-out infinite;' },
         { tag: '服務公告', text: '中元連假施工服務時間調整，急件搶修專線維持 24 小時待命。', date: '2024.08.12', bar: '#3f86c4', tagColor: '#2c6398', tagBg: '#e8f1fa', dotAnim: '' },
         { tag: '產品新訊', text: '新一代奈米級防水塗料正式上架，耐候性與附著力再升級。', date: '2024.06.30', bar: '#408a4b', tagColor: '#2f6e39', tagBg: '#e8f3ea', dotAnim: '' },
-      ].map((u) => ({ ...u, go: go('blog', 2) })),
+      ]).map((u) => ({ ...u, go: go('blog', 2) })),
       ddDistrict: this.makeDD('district', '選擇工程所在行政區', ['基隆市','台北市','新北市','桃園市','新竹市','新竹縣','苗栗縣','台中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','台南市','高雄市','屏東縣','宜蘭縣','花蓮縣','台東縣','澎湖縣','金門縣','連江縣']),
       ddStage: this.makeDD('stage', '選擇目前工程階段', ['規劃中','詢價或報價中','施工中','已完工或使用中']),
       noop: () => {},
